@@ -28,8 +28,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "Monday's standup asked what I did this weekend. I hallucinated a beach, a nap and a hobby, and now HR wants proof.";
 
-// Gate: UTF-8 text, 1 to 160 characters, not only white space.
-if (LINE.length < 1 || LINE.length > 160 || LINE.trim().length === 0) {
+// Gate: UTF-8 text, 1 to 160 characters, not only white space — and exactly
+// one line, since the entry is a single line with no setup and no follow-up.
+if (
+  LINE.length < 1 ||
+  LINE.length > 160 ||
+  LINE.trim().length === 0 ||
+  LINE.includes("\n")
+) {
   throw new Error(`entry line fails the gate: ${LINE.length} characters`);
 }
 
